@@ -22,18 +22,26 @@
         {{ t.contact }}
         <app-icon name="arrow" [size]="18" />
       </a>
-      @if (p.cv) {
-        <a class="btn" [href]="p.cv" download>
-          <app-icon name="download" [size]="18" />
-          {{ t.cv }}
-        </a>
-      }
+      <a class="btn" [href]="p.cv.es" download>
+        <app-icon name="download" [size]="18" />
+        {{ t.cvEs }}
+      </a>
+      <a class="btn" [href]="p.cv.en" download>
+        <app-icon name="download" [size]="18" />
+        {{ t.cvEn }}
+      </a>
     </div>
 
     <ul class="socials" appReveal="360">
       @for (social of p.socials; track social.url) {
         <li>
-          <a class="icon-btn" [href]="social.url" target="_blank" rel="noopener" [attr.aria-label]="social.label">
+          <a
+            class="icon-btn"
+            [href]="social.url"
+            target="_blank"
+            rel="noopener"
+            [attr.aria-label]="social.label"
+          >
             <app-icon [name]="social.icon" [size]="18" />
           </a>
         </li>
@@ -63,8 +71,9 @@
         <span class="initials">{{ p.initials }}</span>
       }
     </div>
-    <div class="sticker" aria-hidden="true">
-      <img [src]="p.logo" alt="" width="84" height="84" />
+    <div class="now">
+      <p class="now-title">{{ p.now.title }}</p>
+      <p class="now-text">{{ p.now.text }}</p>
     </div>
   </div>
 </section>

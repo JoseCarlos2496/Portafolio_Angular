@@ -2,7 +2,6 @@
 @let t = i18n.t();
 <section id="sobre-mi" class="section container">
   <header class="section-head" appReveal>
-    <span class="section-index">03</span>
     <h2>{{ t.nav.about }}</h2>
   </header>
 
@@ -21,7 +20,7 @@
         <div class="fact glow-card">
           <h3>{{ t.about.languages }}</h3>
           @for (l of p.languages; track l.name) {
-            <p><span class="strong">{{ l.name }}</span> — {{ l.level }}</p>
+            <p><span class="strong">{{ l.name }}</span>: {{ l.level }}</p>
           }
         </div>
       </div>

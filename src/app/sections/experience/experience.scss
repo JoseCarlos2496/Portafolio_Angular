@@ -27,7 +27,7 @@
 }
 
 .job:nth-child(3n + 3) .card {
-  --glow-color: #38bdf8;
+  --glow-color: var(--brand-deep);
 }
 
 .card {
@@ -82,25 +82,12 @@ app-icon {
   transition: transform 0.2s;
 }
 
-.highlights {
+.story {
   display: grid;
-  gap: 6px;
+  gap: 10px;
   margin-top: 12px;
   max-width: 66ch;
-  list-style: none;
   color: var(--muted);
-
-  li {
-    position: relative;
-    padding-left: 18px;
-
-    &::before {
-      content: '▸';
-      position: absolute;
-      left: 0;
-      color: var(--accent-text);
-    }
-  }
 }
 
 .tags {

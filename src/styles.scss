@@ -1,56 +1,63 @@
-// ───────── Tema ─────────
+// Tema
 :root {
-  --font-sans: 'Space Grotesk', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  // Sora (títulos): geométrica y de trazo uniforme, como las letras del logo.
+  // IBM Plex Sans / Mono (texto y etiquetas): estilo de ingeniería, como los circuitos del logo.
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  // Colores tomados del logo (JC): rojo neón → morado → azul
+  // Paleta "Arctic Ice": #0B2A3D #104E6F #1E7EA0 #4DB6D6 #A9E4F7 #E6F8FF
+  // El fondo es un tono más oscuro que #0B2A3D para que las tarjetas resalten.
   --brand-red: #ff3d68;
-  --brand-purple: #9b4dff;
-  --brand-blue: #3d7bff;
-  // Predomina el azul marino; el rojo del logo queda solo en el propio logo
-  --gradient: linear-gradient(100deg, #5b21b6, #2563eb 50%, #1e3a8a);
-  --gradient-text: linear-gradient(100deg, #a78bfa, #5b8cff 45%, #7cb3ff);
+  --brand-purple: #4db6d6;
+  --brand-blue: #1e7ea0;
+  --brand-deep: #a9e4f7;
+  --gradient: #1e7ea0;
+  --primary-hover: #4db6d6;
+  --primary-hover-ink: #061824;
 
-  // Azul marino
-  --bg: #0a1224;
-  --bg-elevated: #0e1830;
-  --surface: #14213f;
-  --line: #213258;
-  --grid: rgb(140 170 255 / 0.04);
-  --glow-1: rgb(255 61 104 / 0.07);
-  --glow-2: rgb(61 123 255 / 0.22);
-  --text: #eef2fb;
-  --muted: #93a2c3;
-  --accent: var(--brand-blue);
+  --bg: #061824;
+  --bg-elevated: #0a2232;
+  --surface: #0b2a3d;
+  --line: #16425a;
+  --glow-1: rgb(16 78 111 / 0.35);
+  --glow-2: rgb(30 126 160 / 0.22);
+  --text: #e6f8ff;
+  --muted: #8fb3c4;
+  --accent: #4db6d6;
   --accent-2: var(--brand-purple);
-  --accent-text: #7cb3ff;
-  --accent-ink: #ffffff;
+  --accent-text: #4db6d6;
+  --accent-ink: #061824;
   --success: #4ade80;
 
   color-scheme: dark;
 }
 
 :root[data-theme='light'] {
+  // Paleta "Arctic Ice": #0B2A3D #104E6F #1E7EA0 #4DB6D6 #A9E4F7 #E6F8FF
   --brand-red: #e11d48;
-  --brand-purple: #7c3aed;
-  --brand-blue: #2563eb;
+  --brand-purple: #4db6d6;
+  --brand-blue: #1e7ea0;
+  --brand-deep: #104e6f;
+  --gradient: #104e6f;
+  --primary-hover: #0b2a3d;
+  --primary-hover-ink: #ffffff;
 
-  --bg: #f3f6fc;
+  --bg: #f5fbfe;
   --bg-elevated: #ffffff;
-  --surface: #e8eef9;
-  --line: #d3dcef;
-  --grid: rgb(15 40 100 / 0.05);
-  --glow-1: rgb(225 29 72 / 0.05);
-  --glow-2: rgb(37 99 235 / 0.12);
-  --text: #0c1a3a;
-  --muted: #4d5b7c;
-  --accent-text: #1d4ed8;
+  --surface: #e6f8ff;
+  --line: #c9e6f2;
+  --glow-1: rgb(169 228 247 / 0.35);
+  --glow-2: rgb(77 182 214 / 0.14);
+  --text: #0b2a3d;
+  --muted: #45606f;
+  --accent-text: #104e6f;
   --success: #15803d;
 
   color-scheme: light;
 }
 
-// ───────── Base ─────────
+// Base
 *,
 *::before,
 *::after {
@@ -64,6 +71,13 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+}
+
 body {
   min-height: 100vh;
   background: var(--bg);
@@ -75,14 +89,6 @@ body {
   transition:
     background-color 0.3s,
     color 0.3s;
-
-  // Cuadrícula sutil de fondo
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-attachment: fixed;
-  background-position: center top;
 }
 
 body::before {
@@ -129,7 +135,7 @@ img {
   border-radius: 6px;
 }
 
-// ───────── Layout ─────────
+// Layout
 .container {
   width: 100%;
   max-width: 1080px;
@@ -142,7 +148,7 @@ img {
 }
 
 .section {
-  padding-block: clamp(64px, 10vw, 120px);
+  padding-block: clamp(40px, 6vw, 72px);
   scroll-margin-top: 40px;
 }
 
@@ -150,7 +156,7 @@ img {
   display: flex;
   align-items: baseline;
   gap: 16px;
-  margin-bottom: 48px;
+  margin-bottom: 36px;
 
   h2 {
     font-size: clamp(1.8rem, 4vw, 2.6rem);
@@ -167,13 +173,7 @@ img {
   }
 }
 
-.section-index {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  color: var(--accent-text);
-}
-
-// ───────── Componentes compartidos ─────────
+// Componentes compartidos
 .btn {
   display: inline-flex;
   align-items: center;
@@ -205,9 +205,8 @@ img {
 
   &:hover {
     border-color: transparent;
-    box-shadow:
-      -8px 10px 30px -12px var(--brand-red),
-      8px 10px 30px -12px var(--brand-blue);
+    background: var(--primary-hover);
+    color: var(--primary-hover-ink);
   }
 }
 
@@ -260,7 +259,7 @@ img {
   }
 }
 
-// ───────── Resplandor de tarjetas (directiva appGlowCards) ─────────
+// Resplandor de tarjetas (directiva appGlowCards)
 .glow-card {
   --glow-color: var(--brand-blue);
   position: relative;
@@ -301,11 +300,11 @@ img {
   }
 
   &:nth-child(3n + 3) {
-    --glow-color: #38bdf8;
+    --glow-color: var(--brand-deep);
   }
 }
 
-// ───────── Animación de aparición ─────────
+// Animación de aparición
 .reveal {
   opacity: 0;
   transform: translateY(24px);

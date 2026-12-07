@@ -26,14 +26,16 @@
       <span [class.on]="i18n.lang() === 'es'">ES</span>
       <span [class.on]="i18n.lang() === 'en'">EN</span>
     </button>
-    <button
-      type="button"
-      class="icon-btn"
-      (click)="theme.toggle()"
-      [attr.aria-label]="theme.theme() === 'dark' ? i18n.t().themeToLight : i18n.t().themeToDark"
-    >
-      <app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" [size]="18" />
-    </button>
+    @if (theme.enabled) {
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="theme.toggle()"
+        [attr.aria-label]="theme.theme() === 'dark' ? i18n.t().themeToLight : i18n.t().themeToDark"
+      >
+        <app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" [size]="18" />
+      </button>
+    }
     <button
       type="button"
       class="icon-btn menu-btn"

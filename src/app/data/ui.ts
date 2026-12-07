@@ -2,7 +2,7 @@ import type { Lang } from '../core/i18n';
 
 /** Textos fijos de la interfaz (menú, botones, títulos). */
 const es = {
-  pageTitle: 'Jose Carlos Araujo — Desarrollador de Software',
+  pageTitle: 'Jose Carlos Araujo | Desarrollador de Software',
   skip: 'Saltar al contenido',
   nav: {
     experience: 'Experiencia',
@@ -20,13 +20,17 @@ const es = {
     available: 'Disponible para nuevos proyectos',
     greeting: 'Hola, soy',
     contact: 'Contáctame',
-    cv: 'Descargar CV',
+    cvEs: 'Hoja de vida (ES)',
+    cvEn: 'Hoja de vida (EN)',
     photoAlt: 'Foto de',
-    localTime: 'hora local',
+    localTime: 'hora de Ecuador',
   },
   projects: {
     code: 'Código',
     visit: 'Ver sitio',
+    open: 'Abrir app',
+    apps: 'Aplicaciones',
+    sites: 'Sitios web',
     screenshotAlt: 'Captura de',
   },
   about: {
@@ -36,9 +40,9 @@ const es = {
     courses: 'Cursos',
   },
   contact: {
-    title: '¿Tienes un proyecto en mente?',
-    highlight: 'Hablemos.',
-    text: 'Estoy abierto a nuevas oportunidades y colaboraciones. Escríbeme y te respondo lo antes posible.',
+    title: '¿Un sistema en .NET o un sitio web?',
+    highlight: 'Escríbeme.',
+    text: 'Lo más rápido es por correo. También me encuentras en LinkedIn, X y Discord.',
     copy: 'Copiar correo',
     copied: '¡Copiado!',
     madeWith: 'Hecho con Angular.',
@@ -48,7 +52,7 @@ const es = {
 export type UiStrings = typeof es;
 
 const en: UiStrings = {
-  pageTitle: 'Jose Carlos Araujo — Software Developer',
+  pageTitle: 'Jose Carlos Araujo | Software Developer',
   skip: 'Skip to content',
   nav: {
     experience: 'Experience',
@@ -66,13 +70,17 @@ const en: UiStrings = {
     available: 'Available for new projects',
     greeting: "Hi, I'm",
     contact: 'Contact me',
-    cv: 'Download CV',
+    cvEs: 'Resume (Spanish)',
+    cvEn: 'Resume (English)',
     photoAlt: 'Photo of',
-    localTime: 'local time',
+    localTime: 'Ecuador time',
   },
   projects: {
     code: 'Code',
     visit: 'Visit site',
+    open: 'Open app',
+    apps: 'Apps',
+    sites: 'Websites',
     screenshotAlt: 'Screenshot of',
   },
   about: {
@@ -82,9 +90,9 @@ const en: UiStrings = {
     courses: 'Courses',
   },
   contact: {
-    title: 'Have a project in mind?',
-    highlight: "Let's talk.",
-    text: "I'm open to new opportunities and collaborations. Drop me a line and I'll get back to you as soon as possible.",
+    title: 'A .NET system or a website?',
+    highlight: 'Send me an email.',
+    text: 'Email is the fastest way to reach me. You can also find me on LinkedIn, X and Discord.',
     copy: 'Copy email',
     copied: 'Copied!',
     madeWith: 'Built with Angular.',

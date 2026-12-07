@@ -1,40 +1,60 @@
+@let t = i18n.t().projects;
 <section id="proyectos" class="section container">
   <header class="section-head" appReveal>
-    <span class="section-index">02</span>
     <h2>{{ i18n.t().nav.projects }}</h2>
   </header>
 
-  <div class="grid" appGlowCards>
-    @for (project of i18n.profile().projects; track $index; let i = $index) {
-      <article class="project glow-card" [appReveal]="(i % 2) * 100">
-        @if (project.image) {
-          <div class="cover">
-            <img [src]="project.image" [alt]="i18n.t().projects.screenshotAlt + ' ' + project.title" loading="lazy" />
-          </div>
-        }
+  @for (group of groups(); track group.kind) {
+    <div class="group">
+      <h3 class="group-title" appReveal>{{ group.kind === 'app' ? t.apps : t.sites }}</h3>
 
-        <div class="body">
-          <h3>{{ project.title }}</h3>
-          <p class="justify">{{ project.description }}</p>
-          <ul class="tags">
-            @for (t of project.tech; track t) {
-              <li class="tag">{{ t }}</li>
+      <div class="grid" appGlowCards>
+        @for (project of group.items; track project.title; let i = $index) {
+          <article class="project glow-card" [appReveal]="(i % 2) * 100">
+            @if (project.image) {
+              <div class="cover">
+                <img
+                  [src]="project.image"
+                  [alt]="t.screenshotAlt + ' ' + project.title"
+                  loading="lazy"
+                />
+              </div>
             }
-          </ul>
-          <div class="links">
-            @if (project.repo) {
-              <a [href]="project.repo" target="_blank" rel="noopener">
-                <app-icon name="github" [size]="16" /> {{ i18n.t().projects.code }}
-              </a>
-            }
-            @if (project.demo) {
-              <a [href]="project.demo" target="_blank" rel="noopener">
-                <app-icon name="arrow" [size]="16" /> {{ i18n.t().projects.visit }}
-              </a>
-            }
-          </div>
-        </div>
-      </article>
-    }
-  </div>
+
+            <div class="body">
+              <h4>
+                {{ project.title }}
+                @if (project.status) {
+                  <span class="status">{{ project.status }}</span>
+                }
+              </h4>
+              @if (project.description) {
+                <p class="justify">{{ project.description }}</p>
+              }
+              @if (project.tech.length) {
+                <ul class="tags">
+                  @for (tech of project.tech; track tech) {
+                    <li class="tag">{{ tech }}</li>
+                  }
+                </ul>
+              }
+              <div class="links">
+                @if (project.repo) {
+                  <a [href]="project.repo" target="_blank" rel="noopener">
+                    <app-icon name="github" [size]="16" /> {{ t.code }}
+                  </a>
+                }
+                @if (project.demo) {
+                  <a [href]="project.demo" target="_blank" rel="noopener">
+                    <app-icon name="arrow" [size]="16" />
+                    {{ project.kind === 'app' ? t.open : t.visit }}
+                  </a>
+                }
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  }
 </section>

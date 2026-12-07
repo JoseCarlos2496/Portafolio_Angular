@@ -54,10 +54,7 @@ h1 {
 
 .name {
   display: inline-block;
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent-text);
 }
 
 .role {
@@ -65,11 +62,6 @@ h1 {
   font-family: var(--font-mono);
   font-size: 1rem;
   color: var(--accent-text);
-
-  &::before {
-    content: '// ';
-    color: var(--muted);
-  }
 }
 
 .headline {
@@ -88,8 +80,18 @@ h1 {
 .cta {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   margin-top: 36px;
+
+  .btn {
+    padding-inline: 16px;
+    white-space: nowrap;
+  }
+
+  // En una sola línea siempre que quepan; en celular bajan solos.
+  @media (min-width: 1000px), (min-width: 600px) and (max-width: 860px) {
+    flex-wrap: nowrap;
+  }
 }
 
 .socials {
@@ -124,8 +126,16 @@ h1 {
   border: 1px solid var(--line);
   border-radius: 28px;
   background:
-    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--brand-purple) 25%, transparent), transparent 60%),
-    radial-gradient(circle at 80% 90%, color-mix(in srgb, var(--brand-blue) 35%, transparent), transparent 55%),
+    radial-gradient(
+      circle at 20% 20%,
+      color-mix(in srgb, var(--brand-purple) 25%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 80% 90%,
+      color-mix(in srgb, var(--brand-blue) 35%, transparent),
+      transparent 55%
+    ),
     var(--surface);
   img {
     width: 100%;
@@ -142,33 +152,31 @@ h1 {
   opacity: 0.9;
 }
 
-.sticker {
+// Tarjeta sobre la parte baja de la foto
+.now {
   position: absolute;
-  bottom: -18px;
-  left: -18px;
-  display: grid;
-  place-items: center;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  padding: 4px;
-  background: #0a0b12;
-  box-shadow:
-    -6px 6px 24px -6px rgb(155 77 255 / 0.55),
-    6px 6px 24px -6px rgb(61 123 255 / 0.6);
-
-  img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-  }
-  animation: float 5s ease-in-out infinite;
+  left: -20px;
+  bottom: 24px;
+  max-width: calc(100% + 8px);
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.6);
 }
 
-@keyframes float {
-  50% {
-    transform: translateY(-10px) rotate(-6deg);
-  }
+.now-title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.now-text {
+  font-size: 0.85rem;
+  line-height: 1.3;
+  color: var(--muted);
 }
 
 @media (max-width: 860px) {
@@ -181,14 +189,13 @@ h1 {
   .portrait {
     order: -1;
     justify-self: start;
-    width: 180px;
+    width: 240px;
   }
 
-  .sticker {
-    width: 56px;
-    height: 56px;
-    bottom: -10px;
-    left: auto;
-    right: -14px;
+  .now {
+    left: 12px;
+    bottom: -20px;
+    width: max-content;
+    max-width: calc(100vw - 48px);
   }
 }

@@ -1,6 +1,5 @@
 <section id="experiencia" class="section container">
   <header class="section-head" appReveal>
-    <span class="section-index">01</span>
     <h2>{{ i18n.t().nav.experience }}</h2>
   </header>
 
@@ -21,11 +20,11 @@
               <span class="company">{{ job.company }}</span>
             }
           </h3>
-          <ul class="highlights justify">
-            @for (h of job.highlights; track $index) {
-              <li>{{ h }}</li>
+          <div class="story justify">
+            @for (paragraph of job.story; track $index) {
+              <p>{{ paragraph }}</p>
             }
-          </ul>
+          </div>
           <ul class="tags">
             @for (t of job.tech; track t) {
               <li class="tag">{{ t }}</li>
