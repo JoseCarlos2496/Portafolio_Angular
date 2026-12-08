@@ -2,7 +2,7 @@ import type { Lang } from '../core/i18n';
 
 /** Textos fijos de la interfaz (menú, botones, títulos). */
 const es = {
-  pageTitle: 'Jose Carlos Araujo | Desarrollador de Software',
+  pageTitle: 'Jose Carlos Araujo | Ingeniero de Desarrollo de Software',
   skip: 'Saltar al contenido',
   nav: {
     experience: 'Experiencia',
@@ -16,6 +16,7 @@ const es = {
   themeToDark: 'Cambiar a tema oscuro',
   switchLang: 'Switch to English',
   openMenu: 'Abrir menú',
+  emailMe: 'Escríbeme un correo',
   hero: {
     available: 'Disponible para nuevos proyectos',
     greeting: 'Hola, soy',
@@ -40,19 +41,21 @@ const es = {
     courses: 'Cursos',
   },
   contact: {
-    title: '¿Un sistema en .NET o un sitio web?',
+    title: '¿Un sistema, una app o un sitio web?',
     highlight: 'Escríbeme.',
-    text: 'Lo más rápido es por correo. También me encuentras en LinkedIn, X y Discord.',
+    text: 'Trabajo sobre todo con .NET, pero me adapto a la tecnología que necesite el proyecto. Lo más rápido es por correo; también me encuentras en LinkedIn, X y Discord.',
     copy: 'Copiar correo',
     copied: '¡Copiado!',
-    madeWith: 'Hecho con Angular.',
+    madeBy: 'Hecho por',
+    with: 'con',
+    from: 'desde Quito, Ecuador.',
   },
 };
 
 export type UiStrings = typeof es;
 
 const en: UiStrings = {
-  pageTitle: 'Jose Carlos Araujo | Software Developer',
+  pageTitle: 'Jose Carlos Araujo | Software Development Engineer',
   skip: 'Skip to content',
   nav: {
     experience: 'Experience',
@@ -66,6 +69,7 @@ const en: UiStrings = {
   themeToDark: 'Switch to dark theme',
   switchLang: 'Cambiar a español',
   openMenu: 'Open menu',
+  emailMe: 'Send me an email',
   hero: {
     available: 'Available for new projects',
     greeting: "Hi, I'm",
@@ -90,12 +94,14 @@ const en: UiStrings = {
     courses: 'Courses',
   },
   contact: {
-    title: 'A .NET system or a website?',
+    title: 'A system, an app or a website?',
     highlight: 'Send me an email.',
-    text: 'Email is the fastest way to reach me. You can also find me on LinkedIn, X and Discord.',
+    text: 'I mostly work with .NET, but I adapt to whatever technology the project needs. Email is the fastest way to reach me; you can also find me on LinkedIn, X and Discord.',
     copy: 'Copy email',
     copied: 'Copied!',
-    madeWith: 'Built with Angular.',
+    madeBy: 'Made by',
+    with: 'with',
+    from: 'from Quito, Ecuador.',
   },
 };
 

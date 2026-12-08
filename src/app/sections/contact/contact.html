@@ -6,7 +6,9 @@
   </header>
 
   <div class="panel" appReveal="80">
-    <p class="big">{{ t.title }} <span class="hl">{{ t.highlight }}</span></p>
+    <p class="big">
+      {{ t.title }} <span class="hl">{{ t.highlight }}</span>
+    </p>
     <p class="sub justify">{{ t.text }}</p>
 
     <div class="email-row">
@@ -14,7 +16,13 @@
         <app-icon name="mail" [size]="18" />
         {{ p.email }}
       </a>
-      <button type="button" class="icon-btn" (click)="copyEmail()" [attr.aria-label]="t.copy" [title]="t.copy">
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="copyEmail()"
+        [attr.aria-label]="t.copy"
+        [title]="t.copy"
+      >
         <app-icon [name]="copied() ? 'check' : 'copy'" [size]="18" />
       </button>
       <span class="copied" aria-live="polite">
@@ -27,7 +35,11 @@
 </section>
 
 <footer class="footer container">
-  <p>© {{ year }} {{ p.name }}. {{ t.madeWith }}</p>
+  <p>
+    © {{ year }} {{ t.madeBy }} Jose Araujo {{ t.with }}
+    <a class="angular" href="https://angular.dev" target="_blank" rel="noopener">Angular</a>
+    {{ t.from }}
+  </p>
   <ul class="socials">
     @for (social of p.socials; track social.url) {
       <li>

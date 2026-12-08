@@ -16,6 +16,14 @@
   </nav>
 
   <div class="actions">
+    <a
+      class="icon-btn"
+      [href]="'mailto:' + i18n.profile().email"
+      [attr.aria-label]="i18n.t().emailMe"
+      [title]="i18n.t().emailMe"
+    >
+      <app-icon name="mail" [size]="18" />
+    </a>
     <button
       type="button"
       class="lang-btn"

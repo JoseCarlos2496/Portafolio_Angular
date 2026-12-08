@@ -110,7 +110,7 @@ const shared = {
 
 const tech = {
   publipromueve: ['.NET 8', '.NET 9', '.NET 10', 'C#', 'Jira', 'PostgreSQL', 'Redis', 'AWS'],
-  freelance: ['UI/UX', 'Web', 'CMS'],
+  freelance: ['UI/UX', 'Web', 'CMS', 'Node.js', 'DDD', 'AWS S3', 'Python'],
   banco: ['C#', 'ASP.NET', '.NET Core', 'MVC 5', 'SQL Server', 'REST', 'SOAP'],
   goforcustomer: [
     'ASP.NET Core',
@@ -142,22 +142,50 @@ const skillItems = {
   frontend: ['Angular', 'React', 'TypeScript', 'JavaScript', 'CMS'],
   data: ['SQL Server', 'PostgreSQL', 'MySQL', 'Liquibase', 'Redis', 'MongoDB'],
   tools: ['Azure', 'AWS', 'Jenkins', 'Jira', 'Genesys Cloud', 'Office'],
+  practices: {
+    es: [
+      'DDD',
+      'Arquitectura hexagonal',
+      'CQRS',
+      'Patrón Repository',
+      'Casos de uso',
+      'SOLID',
+      'Patrones de diseño',
+      'Desarrollo guiado por specs',
+      'Historias de usuario',
+      'Flujos de trabajo con IA',
+      'Skills para agentes de IA',
+    ],
+    en: [
+      'DDD',
+      'Hexagonal architecture',
+      'CQRS',
+      'Repository pattern',
+      'Use cases',
+      'SOLID',
+      'Design patterns',
+      'Spec-driven development',
+      'User stories',
+      'AI-assisted workflows',
+      'AI agent skills',
+    ],
+  },
 };
 
 // Contenido de la página en español (es) e inglés (en).
 export const PROFILES: Record<Lang, Profile> = {
   es: {
     ...shared,
-    role: 'Desarrollador de Software',
+    role: 'Ingeniero de Desarrollo de Software',
     now: { title: 'Ingeniero de Desarrollo de Software', text: 'Desarrollando proyectos' },
     headline:
-      'Desarrollador .NET con experiencia en banca. Me ocupo del backend y la base de datos, y de la interfaz cuando el proyecto lo necesita.',
+      'Trabajo sobre todo con .NET y vengo del sector bancario, pero no me cierro a un solo stack: me muevo entre el backend, la base de datos y, cada vez más, en el frontend.',
     summary:
       'Ingeniero en Informática y Ciencias de la Computación con más de 5 años de experiencia en desarrollo de software, migración de sistemas legacy e integración de servicios.',
     about: [
-      'Soy Ingeniero en Informática y Ciencias de la Computación por la Universidad UTE. Mi carrera se ha centrado en el sector financiero: trabajé en el core bancario de Banco Santander Perú, que se construyó desde cero y salió a producción, y durante más de tres años mantuve y mejoré el sistema de Banco Solidario.',
-      'Trabajo principalmente con C# y .NET en el backend, SQL Server para datos y Angular o React en el frontend. Me gusta migrar sistemas legacy a tecnologías modernas, integrar servicios con proveedores externos y encontrar la causa real de los errores en producción.',
-      'En paralelo, desde 2017 diseño y desarrollo sitios web a medida para empresas y organizaciones como freelance.',
+      'Soy Ingeniero en Informática y Ciencias de la Computación por la Universidad UTE. Casi toda mi carrera ha girado alrededor de la banca: estuve en el equipo que levantó desde cero el core bancario de Banco Santander Perú hasta verlo en producción, desarrollé en GoForCustomer un CRM integrado con Genesys Cloud para el onboarding de tarjetas de crédito, y pasé más de tres años manteniendo y mejorando el sistema de Banco Solidario. Hoy estoy en Publipromueve, donde cuido el core del negocio y construyo funcionalidades nuevas a partir de specs e historias de usuario.',
+      'Mi base es C# y .NET en el backend, y SQL Server y PostgreSQL para los datos, pero no me caso con una sola tecnología: he trabajado con Java y Node.js, y el frontend con Angular y React es donde más quiero crecer ahora. Disfruto migrar sistemas legacy, conectar servicios con proveedores externos y quedarme con un error de producción hasta dar con su causa real.',
+      'Fuera de mi trabajo fijo, desde 2017 hago proyectos como freelance: sitios y aplicaciones web a medida que diseño, desarrollo y sigo manteniendo después de publicarlos. Ahora mismo estoy construyendo Ayni, una app para administrar condominios.',
     ],
     experience: [
       {
@@ -165,17 +193,19 @@ export const PROFILES: Record<Lang, Profile> = {
         role: 'Especialista de Desarrollo',
         period: 'Jul. 2026 - Actualidad',
         story: [
-          'Me encargo de aplicaciones críticas del core del negocio. Las estoy migrando por etapas de .NET 8 a .NET 9 mientras siguen en uso.',
-          'El día a día son incidentes y requerimientos en Jira con SLA: leer logs hasta entender por qué falla un servicio, ajustar la consulta que lo vuelve lento y dejar el código un poco más ordenado de lo que estaba.',
+          'Estoy a cargo del mantenimiento de las aplicaciones críticas del core del negocio, las que no se pueden caer. También desarrollo funcionalidades nuevas: parto de las specs y las historias de usuario, aclaro con el equipo lo que haga falta y las llevo hasta producción.',
+          'El resto del día se va en incidentes y requerimientos en Jira, siempre contra un SLA. Es la parte que más disfruto, porque es investigar: leer logs hasta entender por qué falla un servicio, ajustar la consulta que lo vuelve lento y, de paso, dejar el código un poco más ordenado de lo que lo encontré.',
         ],
         tech: tech.publipromueve,
       },
       {
         company: 'Freelance',
-        role: 'Desarrollador Web',
+        role: 'Desarrollador Web y de Aplicaciones',
         period: 'Abr. 2017 - Actualidad',
         story: [
-          'Desde la universidad hago sitios web a medida para empresas y organizaciones. Me encargo del diseño, el desarrollo y el mantenimiento una vez publicados. Algunos están en la sección de proyectos.',
+          'Empecé en la universidad haciendo sitios web a medida para empresas y organizaciones, y nunca lo dejé. Me encargo de todo el proceso: el diseño, el desarrollo y el mantenimiento una vez que el sitio está publicado.',
+          'Con el tiempo pasé de los sitios a las aplicaciones web a medida, que acompaño durante todo su ciclo de vida, desde el levantamiento de requisitos hasta el soporte en producción. Varios de estos trabajos están en la sección de proyectos.',
+          'Uno de los más interesantes fue Arupo.io, una plataforma legaltech ecuatoriana de gestión del ciclo de vida de contratos (CLM). Con ella, abogados y empresas diseñan formularios que recopilan la información y la vuelcan en plantillas inteligentes con lógica condicional, que se arman desde un complemento de Word y sin programar. Me sumé para darle mantenimiento al backend en Node.js: lo limpié y optimicé sobre una arquitectura DDD con casos de uso, agregué mejoras y lo integré con AWS S3 para la carga de documentos y su generación con Python.',
         ],
         tech: tech.freelance,
       },
@@ -205,7 +235,7 @@ export const PROFILES: Record<Lang, Profile> = {
         role: 'Desarrollador Junior',
         period: 'Abr. 2021 - Feb. 2022',
         story: [
-          'Mi primer trabajo en banca. Formé parte del equipo que construyó desde cero el core bancario de Banco Santander Perú; trabajé en el módulo de clientes, que salió a producción. Después desarrollé el mismo módulo para Banistmo.',
+          'Fue mi primer trabajo en banca, y empecé por lo grande: formé parte del equipo que construyó desde cero el core bancario de Banco Santander Perú. Trabajé en el módulo de clientes, que salió a producción junto con el resto del core. Después, con el mismo equipo, adaptamos ese módulo para Banistmo, en Panamá.',
           'Trabajé con Java y JavaScript, procedimientos en MySQL, versionado de base de datos con Liquibase, monitoreo de APIs en AWS y despliegues con Jenkins y Azure.',
         ],
         tech: tech.clearminds,
@@ -268,6 +298,7 @@ export const PROFILES: Record<Lang, Profile> = {
       { title: 'Frontend', items: skillItems.frontend },
       { title: 'Bases de datos', items: skillItems.data },
       { title: 'Cloud y herramientas', items: skillItems.tools },
+      { title: 'Arquitectura y prácticas', items: skillItems.practices.es },
     ],
     education: {
       degree: 'Ingeniero en Informática y Ciencias de la Computación',
@@ -282,16 +313,16 @@ export const PROFILES: Record<Lang, Profile> = {
 
   en: {
     ...shared,
-    role: 'Software Developer',
+    role: 'Software Development Engineer',
     now: { title: 'Software Development Engineer', text: 'Building projects' },
     headline:
-      '.NET developer with a background in banking. I work on the backend and the database, and on the frontend when the project needs it.',
+      "I mostly work with .NET and come from banking, but I'm not tied to a single stack: I move between the backend, the database and, more and more, the frontend.",
     summary:
       'Computer Science and Informatics Engineer with 5+ years of experience in software development, legacy system migration and service integration.',
     about: [
-      "I'm a Computer Science and Informatics Engineer from Universidad UTE. My career has focused on the financial sector: I worked on Banco Santander Peru's core banking system, built from scratch and taken to production, and for over three years I maintained and improved Banco Solidario's banking system.",
-      'I mainly work with C# and .NET on the backend, SQL Server for data, and Angular or React on the frontend. I enjoy migrating legacy systems to modern technologies, integrating services with external providers and tracking down the root cause of production issues.',
-      'Alongside that, since 2017 I have been designing and building custom websites for companies and organizations as a freelancer.',
+      "I'm a Computer Science and Informatics Engineer from Universidad UTE. Most of my career has revolved around banking: I was on the team that built Banco Santander Peru's core banking system from scratch and saw it go live, built a CRM integrated with Genesys Cloud for credit card onboarding at GoForCustomer, and spent over three years maintaining and improving Banco Solidario's system. Today I'm at Publipromueve, where I look after the core business systems and build new features from specs and user stories.",
+      "My foundation is C# and .NET on the backend, and SQL Server and PostgreSQL for data, but I don't marry a single technology: I've worked with Java and Node.js, and frontend work with Angular and React is where I most want to grow right now. I enjoy migrating legacy systems, connecting services with external providers and sticking with a production bug until I find its real cause.",
+      "Outside my full-time job, I've been freelancing since 2017: custom websites and web apps that I design, build and keep maintaining after launch. Right now I'm building Ayni, an app for managing condominiums.",
     ],
     experience: [
       {
@@ -299,17 +330,19 @@ export const PROFILES: Record<Lang, Profile> = {
         role: 'Development Specialist',
         period: 'Jul. 2026 - Present',
         story: [
-          "I look after business-critical core applications and I'm migrating them from .NET 8 to .NET 9 in stages while they stay in use.",
-          "Day to day it's incidents and requests in Jira with SLAs: reading logs until I understand why a service fails, tuning the query that slows it down and leaving the code a bit tidier than I found it.",
+          "I'm in charge of maintaining the business-critical core applications, the ones that can't go down. I also build new features: I start from the specs and user stories, clear up whatever is needed with the team and take them all the way to production.",
+          "The rest of the day goes to incidents and requests in Jira, always against an SLA. It's the part I enjoy most, because it's investigation: reading logs until I understand why a service fails, tuning the query that slows it down and, along the way, leaving the code a bit tidier than I found it.",
         ],
         tech: tech.publipromueve,
       },
       {
         company: 'Freelance',
-        role: 'Web Developer',
+        role: 'Web & Application Developer',
         period: 'Apr. 2017 - Present',
         story: [
-          "Since university I've been building custom websites for companies and organizations. I handle the design, the development and the maintenance once they're live. Some of them are in the projects section.",
+          'I started in university building custom websites for companies and organizations, and never stopped. I handle the whole process: design, development and maintenance once the site is live.',
+          'Over time I moved from websites to custom web applications, which I support through their whole lifecycle, from gathering requirements to production support. Several of these projects are in the projects section.',
+          'One of the most interesting was Arupo.io, an Ecuadorian legaltech and contract lifecycle management (CLM) platform. Lawyers and companies use it to design forms that collect information and feed it into smart templates with conditional logic, built from a Word add-in and without code. I joined to maintain its Node.js backend: I cleaned it up and optimized it on a DDD architecture with use cases, added improvements and integrated it with AWS S3 for document uploads and document generation with Python.',
         ],
         tech: tech.freelance,
       },
@@ -339,7 +372,7 @@ export const PROFILES: Record<Lang, Profile> = {
         role: 'Junior Developer',
         period: 'Apr. 2021 - Feb. 2022',
         story: [
-          "My first job in banking. I was part of the team that built Banco Santander Peru's core banking system from scratch; I worked on the customer module, which went to production. Later I built the same module for Banistmo.",
+          "It was my first job in banking, and I started big: I was part of the team that built Banco Santander Peru's core banking system from scratch. I worked on the customer module, which went to production along with the rest of the core. Later, with the same team, we adapted that module for Banistmo in Panama.",
           'I worked with Java and JavaScript, stored procedures in MySQL, database versioning with Liquibase, API monitoring on AWS and deployments with Jenkins and Azure.',
         ],
         tech: tech.clearminds,
@@ -401,6 +434,7 @@ export const PROFILES: Record<Lang, Profile> = {
       { title: 'Frontend', items: skillItems.frontend },
       { title: 'Databases', items: skillItems.data },
       { title: 'Cloud & tools', items: skillItems.tools },
+      { title: 'Architecture & practices', items: skillItems.practices.en },
     ],
     education: {
       degree: 'Computer Science and Informatics Engineer',
