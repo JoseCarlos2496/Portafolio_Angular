@@ -186,16 +186,19 @@ h1 {
     padding-top: 104px;
   }
 
+  // En celular la foto va centrada y la tarjeta queda dentro de ella,
+  // nunca más ancha que la foto (el texto baja de línea si hace falta).
   .portrait {
     order: -1;
-    justify-self: start;
-    width: 240px;
+    justify-self: center;
+    width: min(100%, 300px);
   }
 
   .now {
     left: 12px;
-    bottom: -20px;
-    width: max-content;
-    max-width: calc(100vw - 48px);
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+    padding: 10px 14px;
   }
 }
